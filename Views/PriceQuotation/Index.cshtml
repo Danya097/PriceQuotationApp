@@ -1,0 +1,38 @@
+﻿@model PriceQuotationApp.Models.PriceQuotation
+
+<h2>Price Quotation</h2>
+
+<form asp-action="Index" method="post">
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div>
+        <label>Subtotal:</label>
+        <input asp-for="Subtotal" />
+    </div>
+
+    <div>
+        <label>Discount percent:</label>
+        <input asp-for="DiscountPercent" />
+    </div>
+
+    <div>
+        <label>Discount amount:</label>
+        <span>@Model.DiscountAmount.ToString("C")</span>
+    </div>
+
+    <div>
+        <label>Total:</label>
+        <span>@Model.Total.ToString("C")</span>
+    </div>
+
+    <button type="submit" name="submit" value="calculate">Calculate</button>
+    <button type="submit" name="submit" value="clear">Clear</button>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
